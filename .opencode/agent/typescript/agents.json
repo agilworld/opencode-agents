@@ -35,6 +35,18 @@
         "model": "zen/deepseek-v4-flash",
         "prompt": "{file:~/.config/opencode/agent/marco.md}"
     },
+    "warden": {
+        "description": "Security Tester (TypeScript) - runs Strix headless pentests, verifies findings, routes fixes",
+        "mode": "subagent",
+        "model": "zen/deepseek-v4-flash",
+        "prompt": "{file:~/.config/opencode/agent/warden.md}"
+    },
+    "documenter": {
+        "description": "Documenter (TypeScript) - turns plans + implementation reports into accurate docs",
+        "mode": "subagent",
+        "model": "zen/deepseek-v4-flash",
+        "prompt": "{file:~/.config/opencode/agent/documenter.md}"
+    },
     "marco_opus": {
         "description": "Marco (Opus) - Truth-teller using Claude Opus",
         "mode": "subagent",

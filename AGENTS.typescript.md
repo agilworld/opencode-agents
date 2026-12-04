@@ -22,6 +22,10 @@ This project uses a multi-agent system for context-efficient development.
 | **@tyson** | Backend Implementor — Node.js, Bun.js, all frameworks/ORMs | subagent |
 | **@nova** | Frontend Implementor — React, TanStack Router/Query/Table | subagent |
 | **@marco** | Truth-Teller (default) — challenges assumptions | subagent |
+| **@warden** | Security Tester — Strix pentests, verifies findings, routes fixes | subagent |
+| **@documenter** | Documenter — turns plans + implementation reports into docs | subagent |
+
+> **Claude Code only:** the `auditor` agent (six-phase, source-first static security audit) is not available in opencode. Run it via `claude --agent auditor` in Claude Code.
 
 #### Marco Variants
 
@@ -73,11 +77,13 @@ Ostype
 
 ### Key Principles
 
-- **Ostype orchestrates everything** — delegates to Tylead, Tyson, Nova, Marco; never does the work himself
+- **Ostype orchestrates everything** — delegates to Tylead, Tyson, Nova, Marco, Warden, Documenter; never does the work himself
 - **Tylead researches and plans** — digs deep, evaluates tradeoffs, routes tasks to the right implementor
 - **Tyson implements backend** — server/API/data-layer code, follows the spec precisely
 - **Nova implements frontend** — React/TanStack Router/Query/Table, follows the spec precisely
 - **Marco challenges** — called for complex refactors (>5 files), risky changes, or when stuck
+- **Warden scans** — Strix pentest against a disposable copy; returns verified findings tagged Tyson/Nova (optional, before release or after security-sensitive changes)
+- **Documenter documents** — turns Tylead's plan + Tyson/Nova reports into accurate docs, only after implementation is done
 
 ## Quick Start
 

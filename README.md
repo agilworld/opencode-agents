@@ -40,6 +40,10 @@ Two stacks are available: **Python** and **TypeScript**.
 | **Nova** | `nova` | Frontend Implementor — React, TanStack Router/Query/Table | DeepSeek Flash |
 | **Marco** | `marco` | Truth-Teller — challenges assumptions | DeepSeek Flash |
 | **Quill** | `quill` | QA Engineer + Documenter (optional) — verifies, tests, documents | DeepSeek Flash |
+| **Warden** | `warden` | Security Tester — Strix pentests, verifies findings, routes fixes | DeepSeek Flash |
+| **Documenter** | `documenter` | Documenter — turns plans + implementation reports into docs | DeepSeek Flash |
+
+> **Claude Code only:** the `auditor` agent (a six-phase, source-first static security-audit main-thread agent) has no opencode equivalent and is not registered here. It runs via `claude --agent auditor` in Claude Code only.
 
 **Marco Consensus variants:**
 
@@ -75,15 +79,19 @@ User Request
 User Request
     │
     ▼
-  Ostype ─────────────────────────────────────┐
-    │                                          │
-    ├──→ Tylead (research + plan)              │
-    │         │                                │
-    │         ├──→ Marco (challenge)           │ ← optional
-    │         │                                │
-    │         ▼                                │
-    ├──→ Tyson (backend implement) ──┐         │
-    ├──→ Nova (frontend implement) ──┤──→ Done◄┘
+  Ostype ─────────────────────────────────────────────┐
+    │                                                  │
+    ├──→ Tylead (research + plan)                      │
+    │         │                                        │
+    │         ├──→ Marco (challenge)                   │ ← optional
+    │         │                                        │
+    │         ▼                                        │
+    ├──→ Tyson (backend implement) ──┐                 │
+    ├──→ Nova (frontend implement) ──┤                 │
+    │         │                      │                 │
+    │         ├──→ Warden (security scan) ─┐ ← optional │
+    │         ▼                            │           │
+    └──→ Documenter (docs) ────────────────┴──→ Done ◄─┘
 ```
 
 ### With-QA Variant
@@ -268,6 +276,8 @@ opencode-agents/
 │   │       ├── tyson.md              # Backend Implementor
 │   │       ├── nova.md               # Frontend Implementor
 │   │       ├── marco.md              # Truth-Teller
+│   │       ├── warden.md             # Security Tester (Strix)
+│   │       ├── documenter.md         # Documenter
 │   │       └── with-qa/
 │   │           ├── ostype.md         # Orchestrator (with QA workflow)
 │   │           ├── tylead.md         # Tech Lead (with QA workflow)
@@ -280,6 +290,7 @@ opencode-agents/
 │       ├── pr-review/
 │       ├── prompt-engineering/
 │       ├── python-venv/
+│       ├── security-audit/           # Six-phase source-first security audit
 │       ├── senior-qa/
 │       ├── test-driven-development/
 │       └── ... (40+ skills)
@@ -313,6 +324,7 @@ Skills are reusable knowledge modules that agents can load on-demand using the `
 | **premortem** | Imagine failure, identify risks |
 | **prompt-engineering** | LLM prompt design patterns |
 | **python-venv** | Virtual environment management |
+| **security-audit** | Six-phase source-first security audit (from Cloudflare) |
 | **senior-architect** | System design + architecture patterns |
 | **senior-qa** | QA strategies + test automation |
 | **senior-fullstack** | Full-stack patterns |
